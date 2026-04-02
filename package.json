@@ -1,0 +1,24 @@
+{
+  "name": "telegram-noncontact-dm-purge",
+  "version": "1.0.0",
+  "description": "Auto-delete incoming Telegram private messages from users not in your contacts (GramJS user client).",
+  "main": "index.js",
+  "scripts": {
+    "delete-private": "node delete-private-incoming.mjs",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "telegram",
+    "gramjs",
+    "privacy",
+    "dm",
+    "contacts",
+    "mtproto"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.0",
+    "telegram": "^2.26.22"
+  }
+}
