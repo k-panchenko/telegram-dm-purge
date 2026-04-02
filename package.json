@@ -5,6 +5,9 @@
   "main": "index.js",
   "scripts": {
     "delete-private": "node delete-private-incoming.mjs",
+    "docker:up": "docker compose up -d --build",
+    "docker:logs": "docker compose logs -f",
+    "docker:down": "docker compose down",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [

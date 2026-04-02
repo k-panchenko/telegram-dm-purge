@@ -6,7 +6,7 @@ Groups, channels, and outgoing messages are not affected.
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) 18+ (tested with modern Node; ESM is used)
+- Either [Docker](https://docs.docker.com/get-docker/) **or** [Node.js](https://nodejs.org/) 18+ (ESM)
 - A Telegram user account and API credentials from [my.telegram.org](https://my.telegram.org/apps)
 
 ## Install
@@ -49,13 +49,41 @@ When login succeeds, the script prints a **session string**. Add it to `.env` as
 
 ## Run
 
+### With Docker (recommended for a long-lived background process)
+
+1. Create `.env` as in [Configuration](#configuration). For normal operation you **must** set `TG_SESSION` — interactive login does not work in detached containers.
+
+2. Build and start (foreground logs):
+
+   ```bash
+   docker compose up --build
+   ```
+
+   Or run in the background:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+3. View logs: `docker compose logs -f` — stop: `docker compose down`.
+
+**First-time login (no `TG_SESSION` yet):** run an **interactive** one-off container so you can enter the phone code and copy the printed session string into `.env`:
+
+```bash
+docker compose run --rm -it app
+```
+
+After `TG_SESSION` is set, use `docker compose up -d` as above.
+
+The image installs `python3`, `make`, and `g++` during the build so **optional native addons** (`bufferutil`, `utf-8-validate` from `websocket`) can compile under `node-gyp`. Without them, `npm ci` fails on slim images.
+
+### With Node directly
+
 ```bash
 npm run delete-private
 ```
 
 Stop with `Ctrl+C` (disconnects cleanly).
-
-You can also run:
 
 ```bash
 node delete-private-incoming.mjs
