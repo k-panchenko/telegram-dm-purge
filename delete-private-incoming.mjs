@@ -1,5 +1,5 @@
 /**
- * Deletes incoming private (1:1) messages (optionally skipping your Telegram contacts).
+ * Deletes incoming private (1:1) messages (never from bots; optionally skipping your Telegram contacts).
  *
  * Config: copy .env.example to .env and fill in (or set the same vars in the shell).
  *   API_ID     — from https://my.telegram.org/apps (number)
@@ -92,11 +92,12 @@ async function resolvePrivateInputPeer(event) {
 
 /** @param {*} event */
 async function handleIncomingPrivateMessage(event) {
-  if (deleteIncomingFromNonContactsOnly) {
-    const sender = await event.message.getSender();
-    if (sender instanceof Api.User && sender.contact) {
-      return;
-    }
+  const sender = await event.message.getSender();
+  if (sender instanceof Api.User && sender.bot) {
+    return;
+  }
+  if (deleteIncomingFromNonContactsOnly && sender instanceof Api.User && sender.contact) {
+    return;
   }
 
   const inputPeer = await resolvePrivateInputPeer(event);
@@ -148,8 +149,8 @@ process.once("SIGINT", async () => {
 });
 
 const modeHint = deleteIncomingFromNonContactsOnly
-  ? "non-contacts only (contacts kept)"
-  : "all senders (including contacts)";
+  ? "non-contacts only (contacts & bots kept)"
+  : "all human senders (bots kept)";
 const actionHint =
   privateIncomingAction === null
     ? "per-message delete only"

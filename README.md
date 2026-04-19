@@ -1,6 +1,6 @@
 # telegram-dm-purge
 
-Small [GramJS](https://gram.js.org/) utility that connects to Telegram as **your user account** and **automatically deletes incoming private messages**. By default (`DELETE_INCOMING_FROM_NON_CONTACTS_ONLY=true`), it only removes DMs from people **not** in your Telegram **Contacts**; you can turn that off to delete **all** incoming private messages.
+Small [GramJS](https://gram.js.org/) utility that connects to Telegram as **your user account** and **automatically deletes incoming private messages** (never from **bots**). By default (`DELETE_INCOMING_FROM_NON_CONTACTS_ONLY=true`), it only removes DMs from people **not** in your Telegram **Contacts**; you can turn that off to delete **all** incoming private messages from human accounts.
 
 Groups, channels, and outgoing messages are not affected.
 
@@ -93,7 +93,8 @@ node delete-private-incoming.mjs
 
 - **Private chats only** — not groups or channels.
 - **Incoming messages only** — messages you send are not handled by this logic.
-- **`DELETE_INCOMING_FROM_NON_CONTACTS_ONLY` (default `true`)** — when enabled, if the sender is a Telegram user with the `contact` flag (in your Contacts), the message is **not** deleted. When set to `false`, that filter is off and **all** incoming private messages are deleted (including from contacts).
+- **Bots** — if the sender is a bot (`User.bot`), the message is **never** deleted, archived, or cleared via `delete_history`.
+- **`DELETE_INCOMING_FROM_NON_CONTACTS_ONLY` (default `true`)** — when enabled, if the sender is a Telegram user with the `contact` flag (in your Contacts), the message is **not** deleted. When set to `false`, that filter is off and **all** incoming private messages from **human** accounts are handled (contacts included); bots are still excluded as above.
 - **`PRIVATE_INCOMING_ACTION` (default unset)** — controls what happens after a message matches the rules above:
   - **Unset** — delete only that message (`revoke` where allowed).
   - **`delete_history`** — clear the entire private chat history for that peer (no separate per-message delete; uses `messages.deleteHistory` with `revoke`).
